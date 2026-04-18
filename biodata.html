@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biodata | Rizki Fadil Budiastanto</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="home.html">About Me</a></li>
+        <li><a href="biodata.html" class="active-nav">Biodata</a></li>
+        <li><a href="hobby.html">Hobby</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" style="display:block;">
+      <div class="content-box" style="max-width:600px;">
+        <h1>Form Biodata</h1>
+        <p style="margin-bottom:24px; color:#555;">Silakan isi biodata kamu di bawah ini.</p>
+
+        <div id="success-msg" class="success-msg" style="display:none;">
+          <i class="fas fa-check-circle"></i> Biodata berhasil dikirim! Terima kasih.
+        </div>
+
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" />
+        </div>
+        <div class="form-group">
+          <label for="ttl">Tempat, Tanggal Lahir</label>
+          <input type="text" id="ttl" placeholder="Contoh: Yogyakarta, 01 Januari 2000" />
+        </div>
+        <div class="form-group">
+          <label>Jenis Kelamin</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="gender" value="Laki-laki" /> Laki-laki
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="Perempuan" /> Perempuan
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="alamat">Alamat</label>
+          <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="pendidikan">Pendidikan Terakhir</label>
+          <select id="pendidikan">
+            <option value="">-- Pilih Pendidikan --</option>
+            <option value="SD">SD</option>
+            <option value="SMP">SMP</option>
+            <option value="SMA/SMK">SMA / SMK</option>
+            <option value="D3">D3</option>
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+            <option value="S3">S3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="email@contoh.com" />
+        </div>
+        <div class="form-group">
+          <label for="no-hp">Nomor HP</label>
+          <input type="tel" id="no-hp" placeholder="08xxxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label for="hobi">Hobi</label>
+          <input type="text" id="hobi" placeholder="Contoh: Membaca, Coding, Fotografi" />
+        </div>
+        <div class="form-group">
+          <label for="pesan">Pesan / Kesan</label>
+          <textarea id="pesan" rows="3" placeholder="Tulis pesan atau kesanmu..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="submitBiodata()">
+          <i class="fas fa-paper-plane"></i> Kirim Biodata
+        </button>
+      </div>
+    </section>
+
+    <script>
+      function submitBiodata() {
+        const nama = document.getElementById('nama').value.trim();
+        const email = document.getElementById('email').value.trim();
+        if (!nama || !email) {
+          alert('Nama dan Email wajib diisi!');
+          return;
+        }
+
+        document.getElementById('success-msg').style.display = 'block';
+        document.getElementById('nama').value = '';
+        document.getElementById('ttl').value = '';
+        document.getElementById('alamat').value = '';
+        document.getElementById('pendidikan').selectedIndex = 0;
+        document.getElementById('email').value = '';
+        document.getElementById('no-hp').value = '';
+        document.getElementById('hobi').value = '';
+        document.getElementById('pesan').value = '';
+        document
+          .querySelectorAll('input[name="gender"]')
+          .forEach((radio) => (radio.checked = false));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    </script>
+  </body>
+</html>
